@@ -1339,7 +1339,7 @@ document.addEventListener('keydown', e => {
 /* ---------------- Formula sheet drawer ---------------- */
 function sheetCards(p){
   const fam = METH[p.method].fam, pl = fam === '1st' || fam === '2nd' ? 'P' : 'P2';
-  return [...(M2C[p.method] || []), pl].map(c => `card ${c} (${CARDS[c].title})`).join(', ');
+  return [...(M2C[p.method] || []), pl].filter(c => CARDS[c]).map(c => `card ${c} (${CARDS[c].title})`).join(', ');
 }
 const sheetEl = $('sheet'), sbody = $('sheetbody'), spage = $('sheetpage'), simg = $('sheetimg');
 let sheetSide = 1, sheetZ = LS.get('dif:sheetz', 0), sheetSrc = {}, sheetFocus = null, pinch = null;
